@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Página linda — Kida ♡</title>
+  <meta name="description" content="Una página sencilla y bonita para compartir cosas lindas." />
+  <style>
+    :root{
+      --bg: #FFF8FB;
+      --card: #FFFFFF;
+      --accent: #FF9CCA;
+      --muted: #7A6A8A;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 30px rgba(122,106,138,0.12);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #FFF8FB 0%, #FFF3F7 50%);
+      color:#2b2540;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;align-items:center;justify-content:center;padding:32px;
+    }
+
+    .wrap{
+      width:100%;max-width:980px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;
+      border:1px solid rgba(122,106,138,0.06);
+    }
+
+    header{
+      display:flex;gap:18px;align-items:center;padding:28px 32px;background:linear-gradient(90deg, rgba(255,156,202,0.08), rgba(255,238,246,0.4));
+    }
+    .logo{
+      width:74px;height:74px;border-radius:14px;background:linear-gradient(180deg,#FFD9EE,#FFEDF8);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#7A3A66;border:1px solid rgba(122,58,102,0.06)
+    }
+    .title h1{margin:0;font-size:20px}
+    .title p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+
+    main{padding:28px 32px;display:grid;grid-template-columns:1fr 320px;gap:24px}
+
+    .card{background:var(--glass);backdrop-filter:blur(6px);border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.6)}
+
+    .intro h2{margin:0 0 8px;font-size:18px}
+    .intro p{margin:0;color:var(--muted);line-height:1.5}
+
+    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:10px;display:block}
+
+    aside{display:flex;flex-direction:column;gap:16px}
+    .about{padding:16px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#FFB7E1);color:white;text-decoration:none;font-weight:600;box-shadow:0 6px 18px rgba(255,156,202,0.18);border: none}
+
+    .note{font-size:13px;color:var(--muted)}
+
+    footer{padding:18px 32px;background:linear-gradient(180deg,transparent,rgba(250,240,250,0.4));display:flex;justify-content:space-between;align-items:center}
+
+    /* small screens */
+    @media (max-width:880px){
+      main{grid-template-columns:1fr;}
+      .gallery img{height:100px}
+    }
+
+    /* little interactive heart */
+    .heart{font-size:28px;cursor:pointer;user-select:none;filter:drop-shadow(0 6px 16px rgba(250,200,230,0.24));}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">kida</div>
+      <div class="title">
+        <h1>Página linda</h1>
+        <p>Un pequeño espacio para cosas bonitas ♡</p>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+        <div class="heart" id="heart" title="Dale like">♡</div>
+        <small style="color:var(--muted)">Hecho con ganas</small>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="card intro">
+          <h2>Hola ✧</h2>
+          <p>Esta es una página sencilla creada para compartir fotos, pequeños pensamientos, enlaces bonitos y cualquier cosa que te haga sonreír. Está pensada para que la personalices rápido y la publiques en GitHub Pages.</p>
+
+          <div class="gallery" id="gallery">
+            <img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1" alt="imagen 1">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2" alt="imagen 2">
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3" alt="imagen 3">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=4" alt="imagen 4">
+          </div>
+
+          <p style="margin-top:12px" class="note">Consejo: sustituye las imágenes por tus propias fotocards arrastrando URLs nuevas en los <code>&lt;img&gt;</code>.</p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin:0 0 8px">Pensamiento del día</h3>
+          <blockquote id="quote" style="margin:0;color:var(--muted)">"Que lo bonito se quede cuando el ruido se vaya."</blockquote>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card about">
+          <h4 style="margin:0 0 6px">Sobre esta página</h4>
+          <p class="note" style="margin:0 0 8px">Lista para publicar en GitHub Pages: guarda este archivo como <strong>index.html</strong> en tu repositorio y activa GitHub Pages en la rama principal.</p>
+          <a class="btn" id="downloadBtn">Descargar HTML</a>
+        </div>
+
+        <div class="card" style="padding:12px">
+          <h4 style="margin:0 0 6px">Contacto</h4>
+          <p class="note" style="margin:0 0 8px">Si quieres que alguien deje un mensajito, pega el enlace de tu repositorio aquí o usa cualquier servicio de mensajes anónimos y enlázalo.</p>
+          <a href="#" class="note">Editar y personalizar →</a>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <small class="note">Diseño: Suave, pastel y romántico • listo para GitHub Pages</small>
+      <div style="display:flex;gap:12px;align-items:center">
+        <small class="note">kida ♡</small>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Interacciones simples
+    const heart = document.getElementById('heart');
+    let liked = false;
+    heart.addEventListener('click', ()=>{
+      liked = !liked;
+      heart.textContent = liked ? '❤' : '♡';
+      heart.style.transform = 'scale(1.08)';
+      setTimeout(()=> heart.style.transform = 'scale(1)',120);
+    });
+
+    // Descargar el HTML actual (para facilitar a quien lo use)
+    const downloadBtn = document.getElementById('downloadBtn');
+    downloadBtn.addEventListener('click', ()=>{
+      const html = '<!doctype html>' + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'index.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // Pequeña función para reemplazar el quote (por si quieres personalizar desde consola)
+    window.setQuote = (text)=>{document.getElementById('quote').textContent = text}
+  </script>
+
+  <!--
+    INSTRUCCIONES RÁPIDAS PARA PUBLICAR EN GITHUB PAGES:
+    1. Crea un repositorio en GitHub (por ejemplo: kida/pagina-linda).
+    2. Sube este archivo como index.html en la raíz del repo (o en gh-pages branch).
+    3. En Settings > Pages, selecciona la rama donde está index.html y guarda.
+    4. Espera unos minutos y tu sitio estará en: https://<tu-usuario>.github.io/<tu-repo>/
+
+    Si quieres que yo lo personalice más (colores, textos, galerías, o un formulario real), dime qué quieres cambiar y lo hago :3
+  -->
+</body>
+</html>
